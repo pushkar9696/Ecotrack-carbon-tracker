@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EcoTrack - calculate, track and reduce your carbon footprint.">
+<title>EcoTrack – Carbon Footprint Calculator & Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand"><span class="brand-ic">🌱</span><span>Eco<b>Track</b></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#problem">Problem</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#tracker">Tracker</a>
+      <a href="#tips">Eco Tips</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <span class="pill">🌍 Climate action starts with you</span>
+      <h1>Measure your <span class="grad">carbon footprint.</span> Then make it smaller.</h1>
+      <p class="lead">EcoTrack helps students calculate their monthly CO₂ emissions, log daily activities, set goals and follow simple tips to live greener, all in one place.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Calculate my footprint →</a>
+        <a class="btn btn-ghost" href="#tips">Explore eco tips</a>
+      </div>
+      <div class="hero-stats">
+        <div><b class="count" data-target="19" data-decimals="1" data-div="10">0</b><b>t</b><span>India per-person CO₂ / year</span></div>
+        <div><b class="count" data-target="47" data-decimals="1" data-div="10">0</b><b>t</b><span>World average / year</span></div>
+        <div><b class="count" data-target="12">0</b><span>Eco tips inside</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="glass orb-card">
+        <p class="orb-title">Your monthly footprint</p>
+        <div class="orb-ring">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#a3e635"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="52" class="orb-bg"/>
+            <circle cx="60" cy="60" r="52" class="orb-fg"/>
+          </svg>
+          <div class="orb-num"><b>142</b><span>kg CO₂e</span></div>
+        </div>
+        <span class="badge low">Low Impact 🌿</span>
+      </div>
+      <div class="float-chip c1">🚌 Bus ride <b>−12 kg</b></div>
+      <div class="float-chip c2">💡 LED bulbs <b>−8 kg</b></div>
+      <div class="float-chip c3">🥗 Veg meals <b>−15 kg</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Small daily choices add up to a big impact</h2>
+      <p class="sub">Most people have no idea how much CO₂ their routine creates. Without numbers, it's hard to improve.</p>
+    </div>
+    <div class="grid g3">
+      <article class="glass card reveal"><div class="ic">🌡️</div><h3>Rising temperatures</h3><p>Global temperature has already risen by about 1.1 °C since pre-industrial times, driven by greenhouse gas emissions.</p></article>
+      <article class="glass card reveal"><div class="ic">🙈</div><h3>Low awareness</h3><p>Students rarely connect travel, electricity, cooking and food choices with their personal carbon emissions.</p></article>
+      <article class="glass card reveal"><div class="ic">🎯</div><h3>Our solution</h3><p>A simple website to calculate, track and reduce your footprint, with clear numbers and practical suggestions.</p></article>
+    </div>
+
+    <div class="grid g3 steps">
+      <div class="step reveal"><span>1</span><h4>Calculate</h4><p>Enter your monthly usage.</p></div>
+      <div class="step reveal"><span>2</span><h4>Track</h4><p>Log activities and set a goal.</p></div>
+      <div class="step reveal"><span>3</span><h4>Reduce</h4><p>Follow tips and see progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Calculator</span>
+      <h2>Carbon Footprint Calculator</h2>
+      <p class="sub">Move the sliders. Your result updates instantly.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="glass card reveal">
+        <h3 class="card-title">Your monthly usage</h3>
+
+        <label class="lbl">Main mode of transport</label>
+        <div class="opts" id="modeOpts">
+          <button type="button" class="opt" data-v="car"><i>🚗</i>Car</button>
+          <button type="button" class="opt" data-v="bike"><i>🏍️</i>Bike</button>
+          <button type="button" class="opt" data-v="auto"><i>🛺</i>Auto / Cab</button>
+          <button type="button" class="opt" data-v="bus"><i>🚌</i>Bus</button>
+          <button type="button" class="opt" data-v="metro"><i>🚇</i>Metro</button>
+          <button type="button" class="opt" data-v="walk"><i>🚴</i>Walk / Cycle</button>
+        </div>
+
+        <div class="slider">
+          <div class="slider-top"><label for="km">Distance per day</label><output id="kmOut">12 km</output></div>
+          <input type="range" id="km" min="0" max="100" step="1" value="12">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="kwh">Electricity per month</label><output id="kwhOut">120 kWh</output></div>
+          <input type="range" id="kwh" min="0" max="600" step="5" value="120">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="lpg">LPG cylinders per month</label><output id="lpgOut">0.5</output></div>
+          <input type="range" id="lpg" min="0" max="3" step="0.1" value="0.5">
+        </div>
+
+        <label class="lbl">Diet type</label>
+        <div class="opts three" id="dietOpts">
+          <button type="button" class="opt" data-v="veg"><i>🥗</i>Vegetarian</button>
+          <button type="button" class="opt" data-v="mixed"><i>🍛</i>Mixed</button>
+          <button type="button" class="opt" data-v="nonveg"><i>🍗</i>Non-veg</button>
+        </div>
+      </div>
+
+      <div class="glass card result reveal">
+        <h3 class="card-title">Your result</h3>
+        <div class="donut-wrap">
+          <canvas id="donut" aria-label="Emission breakdown chart" role="img"></canvas>
+          <div class="donut-center"><b id="total">0</b><span>kg CO₂e / month</span></div>
+        </div>
+        <div class="center"><span class="badge" id="level">–</span></div>
+        <ul class="legend" id="legend"></ul>
+        <div class="facts">
+          <div><span>Per year</span><b id="yearly">0 t</b></div>
+          <div><span>vs India avg</span><b id="vsAvg">–</b></div>
+          <div><span>Trees to offset</span><b id="trees">0 🌳</b></div>
+        </div>
+        <p class="advice" id="advice"></p>
+        <button class="btn btn-primary full" id="saveBtn">Save to Tracker</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACKER ============ -->
+<section id="tracker">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tracker</span>
+      <h2>Log activities & hit your goal</h2>
+      <p class="sub">Everything is saved in your browser, so it stays after you refresh.</p>
+    </div>
+
+    <div class="grid g2">
+      <form class="glass card reveal" id="entryForm" novalidate>
+        <h3 class="card-title">Add activity</h3>
+        <div class="row2">
+          <div><label for="date">Date</label><input type="date" id="date"></div>
+          <div><label for="category">Category</label>
+            <select id="category"><option>Transport</option><option>Electricity</option><option>LPG</option><option>Food</option><option>Other</option></select>
+          </div>
+        </div>
+        <label for="desc">Description</label>
+        <input type="text" id="desc" maxlength="60" placeholder="e.g. Bus to college">
+        <label for="kg">Emission (kg CO₂)</label>
+        <input type="number" id="kg" min="0" step="0.01" placeholder="e.g. 1.2">
+        <div class="err" id="formErr"></div>
+        <button class="btn btn-primary full" type="submit">Add entry</button>
+      </form>
+
+      <div class="glass card reveal">
+        <h3 class="card-title">Monthly goal</h3>
+        <div class="goal-row">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120" class="ring"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54"/></svg>
+            <div class="ring-center"><b id="ringPct">0%</b><span>of goal</span></div>
+          </div>
+          <div class="goal-info">
+            <p><b id="monthTotal">0</b> kg this month</p>
+            <p class="muted" id="goalText">No goal set</p>
+            <div class="goal-input">
+              <input type="number" id="goal" min="1" placeholder="Goal in kg">
+              <button class="btn btn-ghost sm" id="setGoal" type="button">Set</button>
+            </div>
+          </div>
+        </div>
+        <h4 class="mini-title">This month by category</h4>
+        <div id="catBars"></div>
+      </div>
+    </div>
+
+    <div class="glass card reveal" style="margin-top:1.4rem">
+      <div class="table-head">
+        <h3 class="card-title" style="margin:0">Your entries</h3>
+        <div class="chips" id="filters"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-sort="date">Date ⇅</th><th data-sort="category">Category ⇅</th>
+            <th data-sort="desc">Description ⇅</th><th data-sort="kg">kg CO₂ ⇅</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="muted center" id="empty" hidden>No entries yet. Add one above or save from the calculator.</p>
+      <div class="actions">
+        <button class="btn btn-ghost sm" id="exportBtn" type="button">⬇ Export CSV</button>
+        <button class="btn btn-danger sm" id="clearBtn" type="button">Clear all</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIPS ============ -->
+<section id="tips">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Eco tips</span>
+      <h2>Simple habits that cut emissions</h2>
+      <p class="sub">Search, filter, and tick the tips you already follow.</p>
+    </div>
+    <div class="tips-bar reveal">
+      <input type="search" id="search" placeholder="🔍  Search tips…" aria-label="Search tips">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="progress-line reveal">
+      <div class="progress"><div id="tipBar"></div></div>
+      <span><b id="progress">0</b> of <b id="totalTips">0</b> adopted</span>
+    </div>
+    <div class="grid g3" id="tipGrid"></div>
+    <p class="muted center" id="noTips" hidden>No tips match your search.</p>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Meet the team</h2>
+      <p class="sub">Built with HTML5, CSS3 and JavaScript for the Web Development mini project.</p>
+    </div>
+    <!-- TODO: apni team ke naam aur enrollment number yahan badal do -->
+    <div class="grid g4">
+      <article class="glass card member reveal"><div class="avatar">PM</div><h3>Pushkar Mishra</h3><p class="role">Team Leader</p></article>
+      <article class="glass card member reveal"><div class="avatar">ST</div><h3>Satyam Tiwari</h3><p class="role">UI / CSS</p></article>
+      <article class="glass card member reveal"><div class="avatar">AM</div><h3>Achintya Mishra</h3><p class="role">JavaScript</p></article>
+      <article class="glass card member reveal"><div class="avatar">MK</div><h3>Manish Kumar</h3><p class="role">Testing & Report</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container narrow">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Send us feedback</h2>
+    </div>
+    <form class="glass card reveal" id="contactForm" novalidate>
+      <label for="cname">Name</label>
+      <input type="text" id="cname" placeholder="Your name">
+      <div class="err" id="cnameErr"></div>
+      <label for="cemail">Email</label>
+      <input type="email" id="cemail" placeholder="you@example.com">
+      <div class="err" id="cemailErr"></div>
+      <label for="cmsg">Message</label>
+      <textarea id="cmsg" rows="4" placeholder="Write your feedback…"></textarea>
+      <div class="err" id="cmsgErr"></div>
+      <button class="btn btn-primary full" type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>🌱 EcoTrack · Web Development Mini Project · Bennett University · 2026</p>
+    <a href="#home" class="to-top">↑ Back to top</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
